@@ -20,9 +20,22 @@ dialog.fallback[open]{z-index:100001;position:fixed;top:50%;left:50%;right:auto;
 @media(max-width:650px){input[type=text],form input{font-size:16px!important}dialog[open]{width:94vw}#options{overflow:auto}}
 @supports not (width:min(2px,3px)){.intro{min-height:460px}h1{font-size:44px}.intro p{font-size:17px}h2{font-size:27px}}
 html:not(.ready) #history,html:not(.ready) #menu,html:not(.ready) #ask,html:not(.ready) .shortcuts,html:not(.ready) #sources,html:not(.ready) nav,html:not(.ready) .catalog,html:not(.ready) #story button{display:none!important}
-</style></head><body>
+</style><style>.tools{display:flex;align-items:center;gap:16px}.lang{font:600 14px/1.3 Arial,sans-serif;color:#652438;display:inline-flex;gap:7px;align-items:center;padding:11px 2px;white-space:nowrap}.lang:hover{text-decoration:underline;text-underline-offset:4px}.lang svg{width:18px;height:18px}.history{white-space:nowrap}
+html[lang=en] body{--serif:Georgia,'Times New Roman',serif;font-family:Arial,sans-serif}
+html[lang=en] .logo{font:600 22px Georgia;letter-spacing:.3px}html[lang=en] .logo small{font:11px Arial;letter-spacing:2.6px}html[lang=en] .eyebrow{letter-spacing:1.8px;text-transform:uppercase;font-size:14px}
+html[lang=en] h1{font-size:clamp(46px,4.65vw,82px);line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+html[lang=en] .intro p{letter-spacing:.05px;line-height:1.55;max-width:46ch;text-wrap:pretty}
+html[lang=en] h2,html[lang=en] .card strong,html[lang=en] .scene span{letter-spacing:0}
+html[lang=en] .scene{align-items:flex-end}html[lang=en] .scene span{line-height:1.15;text-wrap:balance}
+html[lang=en] .shortcuts{flex-wrap:wrap;gap:8px}html[lang=en] .shortcuts button{letter-spacing:0;gap:6px;padding:9px 13px}html[lang=en] .card{display:flex;flex-direction:column;align-items:center}html[lang=en] .card small,html[lang=en] .card span{line-height:1.45}
+html[lang=en] .title span{display:none}html[lang=en] .bubble{line-height:1.5}html[lang=en] .bar strong{line-height:1.1}html[lang=en] #newchat{white-space:nowrap}html[lang=en] .hint{line-height:1.35}html[lang=en] .nav nav{gap:clamp(18px,2.2vw,40px)}
+#menu{margin-left:0}#thread{overflow-wrap:anywhere}#options{overflow-y:auto;max-height:25vh;flex-shrink:0}
+@media(max-width:1060px){.nav{height:72px}.tools{gap:13px}#menu{display:block}nav{display:none}nav.open{display:flex;position:absolute;top:100%;left:0;background:var(--paper);width:100%;justify-content:space-evenly;font-size:14px;gap:0!important}nav.open a{letter-spacing:0}html[lang=en] .shortcuts{display:grid;grid-template-columns:repeat(2,1fr);width:min(350px,100%)}html[lang=en] .shortcuts button{justify-content:center}html[lang=en] .scene span{font-size:21px}}
+@media(max-width:650px){.nav{height:66px;width:92%}.tools{gap:12px}.history{border:0;padding:9px 1px;gap:0}.history i{display:block;width:22px;height:22px}.history span{display:none}.logo svg{width:40px}.logo{gap:6px;font-size:17px}.logo small{font-size:10px;letter-spacing:1.2px}.lang{font-size:14px;gap:5px}html[lang=en] .logo{font-size:18px}html[lang=en] .logo small{font-size:10px;letter-spacing:1.45px}html[lang=en] .intro{padding:54px 0 42px;min-height:480px}html[lang=en] .intro p{max-width:95%;font-size:16px}html[lang=en] .eyebrow{font-size:12px;gap:8px;letter-spacing:1.1px}html[lang=en] h1{font-size:clamp(39px,10.9vw,56px);max-width:12ch}html[lang=en] h2{font-size:28px}html[lang=en] .scene span{font-size:24px}html[lang=en] .card{padding:18px 9px}html[lang=en] .shortcuts button{font-size:14px;padding:10px 5px}html[lang=en] nav.open{display:grid;grid-template-columns:1fr 1fr;height:auto;padding:8px}html[lang=en] nav.open a{min-height:42px;text-align:center}html[lang=en] nav a.selected:after{bottom:2px}html[lang=en] .bar{gap:8px;padding:15px 12px}html[lang=en] .bar small,html[lang=en] .avatar{display:none}html[lang=en] #newchat{font-size:14px}html[lang=en] #options button{line-height:1.35;padding:7px 10px}html[lang=en] .hint{max-width:94%;margin:8px auto 12px}}
+@media(max-width:370px){.tools{gap:10px}.lang svg{display:none}.logo svg{width:34px}.nav{width:95%}html[lang=en] .bar strong{font-size:16px}html[lang=en] #newchat i{display:none}html[lang=en] .shortcuts button{padding:9px 2px;font-size:13px}html[lang=en] .eyebrow b{display:none}html[lang=en] .eyebrow{font-size:12px;letter-spacing:.55px}html[lang=en] .intro p{max-width:100%}}
+@media(max-height:510px){#options{max-height:20vh}.bar{padding:6px 12px}#thread{padding:10px}.hint{display:none}}</style></head><body><div id="site">
 <header><div class="wrap nav"><a href="#home" class="logo"><svg viewBox="0 0 90 56" width="75" height="52" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M2 37 21 18l7 5L44 5l15 17 6-5 22 20M15 35 44 5l-9 21 11-8 13 11 6-12M44 6l7 17M22 18l-3 11M5 41Q41 27 86 41M11 45q30-10 68 0M22 49q25-7 46 0M33 53q13-3 24 0"/><circle cx="65" cy="8" r="4"/></svg><span>留世酒庄<small>LEGACY PEAK</small></span></a>
-<nav><a class="selected" href="#home">侍酒咨询</a><a href="#occasion">场景选酒</a><a href="#wine">精选酒款</a><a href="#story">酒庄风土</a></nav><button class="history" id="history"><i data-icon="history"></i>咨询记录</button><button id="menu" aria-label="展开菜单"><i data-icon="menu"></i></button></div></header>
+<nav><a class="selected" href="#home">侍酒咨询</a><a href="#occasion">场景选酒</a><a href="#wine">精选酒款</a><a href="#story">酒庄风土</a></nav><div class="tools"><a class="lang" lang="en" hreflang="en" href="?lang=en" aria-label="English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/></svg>English</a><button aria-label="咨询记录" title="咨询记录" class="history" id="history"><i data-icon="history"></i><span>咨询记录</span></button><button id="menu" aria-label="展开菜单"><i data-icon="menu"></i></button></div></div></header>
 <main><section id="home"><div class="wrap"><div class="intro">
 <div class="eyebrow"><b></b>38°N 酿造 <em></em> 宁夏 · 贺兰山东麓</div>
 <h1>您的专属侍酒师</h1>
@@ -50,7 +63,184 @@ html:not(.ready) #history,html:not(.ready) #menu,html:not(.ready) #ask,html:not(
 <footer><div class="wrap"><span>38°N 酿造 · 留世酒庄海外侍酒师</span><small>课程展示作品 · 配图为示意 · 仅供成年人参考，请理性饮酒</small><button id="sources">资料与说明</button></div></footer>
 <dialog id="chat"><div class="chatbox"><div class="bar"><span class="avatar"><i data-icon="glass"></i></span><div><strong>留世侍酒师</strong><small>38°N 酿造 · 新加坡选酒咨询</small></div><button id="newchat"><i data-icon="plus"></i>新咨询</button><button class="exit" aria-label="关闭咨询"><i data-icon="close"></i></button></div><div id="thread" aria-live="polite" role="log"></div><div id="options"></div><form id="reply"><input aria-label="继续咨询" maxlength="400" enterkeyhint="send" placeholder="补充需求，或直接换一道菜…" autocomplete="off"><button class="send" aria-label="发送回复"><i data-icon="send"></i></button></form><div class="hint">基于课程资料的本地问答 · 报价与库存请向经销商确认</div></div></dialog>
 <dialog id="panel"><div class="bar"><strong id="ptitle"></strong><button class="exit" aria-label="关闭"><i data-icon="close"></i></button></div><div id="body"></div></dialog>
-<script>
+</div><template id="alternate">
+<header><div class="wrap nav"><a href="#home" class="logo"><svg viewBox="0 0 90 56" width="75" height="52" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M2 37 21 18l7 5L44 5l15 17 6-5 22 20M15 35 44 5l-9 21 11-8 13 11 6-12M44 6l7 17M22 18l-3 11M5 41Q41 27 86 41M11 45q30-10 68 0M22 49q25-7 46 0M33 53q13-3 24 0"/><circle cx="65" cy="8" r="4"/></svg><span>Legacy Peak<small>NINGXIA · CHINA</small></span></a>
+<nav><a class="selected" href="#home">Sommelier</a><a href="#occasion">Occasions</a><a href="#wine">Our wines</a><a href="#story">Our story</a></nav><div class="tools"><a class="lang" lang="zh-CN" hreflang="zh-CN" href="?lang=zh" aria-label="中文"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/></svg>中文</a><button aria-label="History" title="History" class="history" id="history"><i data-icon="history"></i><span>History</span></button><button id="menu" aria-label="Menu"><i data-icon="menu"></i></button></div></div></header>
+<main><section id="home"><div class="wrap"><div class="intro">
+<div class="eyebrow"><b></b>38°N <em></em> Helan Mountains, Ningxia</div>
+<h1>Your personal sommelier</h1>
+<p>Find a Legacy Peak wine from the foothills of the Helan Mountains to pair with your next meal in Singapore.</p>
+<div class="previewOnly"><a class="tip" href="#wine">Explore four wines and their pairings</a><p class="pc">Reading mode. Open this page in a browser with JavaScript enabled to chat.</p></div><form id="ask"><input aria-label="Ask the sommelier" maxlength="400" enterkeyhint="send" placeholder="What pairs with steak?" autocomplete="off"><button aria-label="Send question" class="send"><i data-icon="send"></i></button></form>
+<div class="shortcuts"><button data-ask="Help me choose a wine"><i data-icon="glass"></i>Pick a wine</button><button data-ask="Which wine should I pair with dinner?"><i data-icon="food"></i>Food pairings</button><button data-ask="I need a gift for a client."><i data-icon="gift"></i>Wine gifts</button><button data-ask="How should I chill and decant wine in Singapore?"><i data-icon="temp"></i>Serving tips</button></div>
+</div></div></section>
+<section class="wrap part" id="occasion"><div class="title"><h2>Choose by occasion</h2><span>OCCASIONS</span></div>
+<div class="previewOnly"><div class="pair">
+<article><h3>Steak or lamb chops</h3><p>Try Reserve. Its blackcurrant and toasted oak notes complement a seared crust. For a silkier texture, try Heritage.</p></article>
+<article><h3>Steamed fish or prawns</h3><p>The citrus and floral notes in Jinyu suit delicate seafood. For chilli crab, taste the sauce first.</p></article>
+<article><h3>Dinner with friends</h3><p>Pair Chiyu with black pepper beef. If you’re serving both red meat and seafood, offer guests a choice of red and white.</p></article>
+<article><h3>Corporate gifts</h3><p>Check that the recipient drinks wine and can accept it at work. Tea is an alternative. Ask the seller about gift boxes.</p></article>
+</div></div><div class="scenes">
+<button class="scene" data-ask="Help me choose wine for a business dinner in Singapore."><div class="photo a"></div><span>Business dining</span><i data-icon="clink"></i></button>
+<button class="scene" data-ask="I need a gift for a business partner."><div class="photo b"></div><span>Corporate gifts</span><i data-icon="gift"></i></button>
+<button class="scene" data-ask="I’m having dinner with friends this weekend."><div class="photo c"></div><span>Dinner with friends</span><i data-icon="food"></i></button></div></section>
+<section class="wrap part" id="wine"><div class="title"><h2>Our wines</h2><span>OUR WINES</span></div><div class="previewOnly"><div class="pair">
+<article><h3>Heritage · Cabernet Sauvignon</h3><p>750 mL · 16–18°C. Violet, blueberry and butter. A silky, full-bodied red. Check the 2018 ABV and decanting advice with the supplier.</p></article>
+<article><h3>Reserve · Cabernet Sauvignon & Merlot</h3><p>750 mL · 16–18°C. Blackcurrant, liquorice and oak. 2014 · 14.5% ABV. 2017 · 15.5% ABV. Try decanting the 2017 for 15 minutes.</p></article>
+<article><h3>Chiyu · Cabernet Sauvignon</h3><p>750 mL · 16–18°C. Black cherry, smoke and pepper. 2013 · 14% ABV. 2021 · 15.4% ABV. One taster recommends 45–50 minutes of air.</p></article>
+<article><h3>Jinyu · Chardonnay</h3><p>750 mL · 8–12°C. Citrus, white flowers and toast. 2022 · 14% ABV. The 2020 ABV is unconfirmed. Serve chilled without decanting.</p></article>
+</div><aside>Store away from sunlight and heat. Check the label for vintage details and contact the seller for Singapore prices, taxes, shipping and availability.</aside></div><div class="catalog"></div><p class="caption">Bottle illustrations are indicative. Check the actual label for vintage and alcohol content.</p></section>
+<section class="wrap part" id="story"><div class="land"><div class="photo d"></div></div><article><div class="title"><h2>Discover Legacy Peak</h2><span>TERROIR</span></div><p>Legacy Peak’s vineyard dates back to 1997. Here in Ningxia, China, the eastern foothills of the Helan Mountains sit near 38° north. Long hours of sunshine, little rain and cool nights shape the growing season.</p><p>Before winter sets in, growers untie the vines from their trellises, bend them gently to the ground and cover them with soil. When spring brings warmer days, they uncover each vine and lift it back into place.</p><button class="outline" data-ask="How can I introduce Ningxia to a client in one sentence?">Ask about the vineyard</button></article></section></main>
+<footer><div class="wrap"><span>38°N · Legacy Peak Sommelier</span><small>Course project · Illustrative images · Adults only. Please drink responsibly.</small><button id="sources">Sources & notes</button></div></footer>
+<dialog id="chat"><div class="chatbox"><div class="bar"><span class="avatar"><i data-icon="glass"></i></span><div><strong>Legacy Peak Sommelier</strong><small>38°N · Wine advice for Singapore</small></div><button id="newchat"><i data-icon="plus"></i>New chat</button><button class="exit" aria-label="Close chat"><i data-icon="close"></i></button></div><div id="thread" aria-live="polite" role="log"></div><div id="options"></div><form id="reply"><input aria-label="Follow-up question" maxlength="400" enterkeyhint="send" placeholder="Ask a follow-up…" autocomplete="off"><button class="send" aria-label="Send reply"><i data-icon="send"></i></button></form><div class="hint">Answers use course notes. Check prices and stock with a distributor.</div></div></dialog>
+<dialog id="panel"><div class="bar"><strong id="ptitle"></strong><button class="exit" aria-label="Close"><i data-icon="close"></i></button></div><div id="body"></div></dialog>
+</template><script>
+const alternate = /(?:^|[?&])lang=en(?:&|$)/i.test(location.search);if(alternate){document.documentElement.lang='en';document.title='Legacy Peak Sommelier · 38°N, Ningxia';let site=document.getElementById('site');site.innerHTML=document.getElementById('alternate').innerHTML;
+
+(function(){
+var dialogs=document.querySelectorAll('dialog');
+if(typeof document.createElement('dialog').showModal!=='function'){
+  var shade=document.createElement('div'),active=null,lastFocus;
+  shade.className='shade';shade.hidden=true;document.body.appendChild(shade);
+  function dismiss(){if(active)active.close()}
+  shade.onclick=dismiss;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.keyCode===27)dismiss()});
+  for(var j=0;j<dialogs.length;j++){
+    var item=dialogs[j];
+    item.setAttribute('role','dialog');item.setAttribute('aria-modal','true');
+    item.setAttribute('aria-label',item.id==='chat'?'Legacy Peak Sommelier':'Details');
+    item.classList.add('fallback');
+    try{Object.defineProperty(item,'open',{get:function(){return this.hasAttribute('open')}})}catch(err){}
+    item.showModal=function(){
+      if(active&&active!==this)dismiss();
+      lastFocus=document.activeElement;
+      active=this;shade.hidden=false;this.setAttribute('open','');
+      document.documentElement.classList.add('freeze');
+      var closer=this.querySelector('.exit');if(closer)closer.focus();
+    };
+    item.close=function(){
+      this.removeAttribute('open');shade.hidden=true;active=null;
+      document.documentElement.classList.remove('freeze');
+      if(lastFocus&&lastFocus.focus)lastFocus.focus();
+    };
+  }
+}
+
+const wines=[
+{n:"Heritage",type:"Cabernet Sauvignon",k:/\bheritage\b|家族传承/i,f:"Violet, blueberry and butter",taste:"A full-bodied red with a silky texture. Try it with ribeye or roast beef.",abv:{2018:null},air:"Decanting advice varies. One guide for the 2018 suggests at least an hour in a decanter or about two hours in the open bottle. Check the producer’s advice for your vintage.",label:"HERITAGE",color:"#332a29"},
+{n:"Reserve",type:"Cabernet Sauvignon & Merlot",k:/\breserve\b|kalavinka|传奇珍藏/i,f:"Blackcurrant, liquorice and toasted oak",taste:"This rich red has enough intensity for a seared steak. The toasted oak echoes the grill marks on lamb chops.",abv:{2014:14.5,2017:15.5},air:"For the 2017, try decanting for about 15 minutes. Other vintages may need a different approach.",label:"RESERVE",color:"#642438"},
+{n:"Chiyu",type:"Cabernet Sauvignon",k:/\bchi\s*yu\b|赤羽/i,f:"Black cherry, smoke and pepper",taste:"The fruit and spice work well with black pepper beef or barbecued meat. These notes come from an independent tasting.",abv:{2013:14,2021:15.4},air:"One taster found that the wine opened up after 45–50 minutes. Taste it when you open it and check again as it breathes.",label:"CHIYU",color:"#aa4939"},
+{n:"Jinyu",type:"Chardonnay",k:/\bjin\s*yu\b|chardonnay|锦羽/i,f:"Citrus, white flowers and toast",taste:"Fresh acidity balances the creamy almond notes. Try this dry white with steamed fish, prawns or Hainanese chicken rice.",abv:{2020:null,2022:14},air:"Usually no decanting is needed. Chill the bottle and let the wine rest briefly in the glass.",label:"JINYU",color:"#ac8e45"}];
+const homeOpts=['Business dinner','A gift for a client','Dinner with friends','Compare the wines'];
+const styleOpts=['Silky red','Bold red','Fruity red','Crisp white'];
+const serve=id=>id===3?'Serve chilled at 8–12°C.':'Serve at 16–18°C. If the bottle feels warm in Singapore, chill it for 15–20 minutes, then check the temperature again.';
+const vintage=(w,y)=>(y?[y]:Object.keys(w.abv)).map(v=>v+' · '+(w.abv[v]?w.abv[v]+'% ABV':'ABV unconfirmed')).join('\n');
+function consult(input,s){
+const q=input.trim().toLowerCase().replace(/[’‘]/g,"'"), has=r=>r.test(q), say=(text,opts=homeOpts)=>({text,opts});
+const follow=['How long should it breathe?','How do I store it?','Alcohol content','Price in Singapore'];
+const menu=['Steak','Steamed fish and prawns','Chilli crab','Menu undecided'];
+if(has(/^(start over|reset|new chat|restart)$/)){Object.keys(s).forEach(k=>delete s[k]);return say('What’s the occasion?')}
+const gift=!has(/gift box|gift set/)&&has(/\bgifts?\b|gifting|present for|give .*client/), meal=has(/\bdinner\b|dining|with friends|gathering|lunch|switch to|instead of a gift/);
+if(gift&&!s.gift){delete s.dish;delete s.pref;delete s.ok;delete s.id;delete s.year;s.gift=true}
+if(meal&&!gift&&s.gift&&!has(/gift box/)){delete s.ok;delete s.pref;s.gift=false}
+const list=wines.filter(w=>w.k.test(q)),explicit=wines.indexOf(list[0]),old=s.id,year=(q.match(/\b20[0-3]\d\b/)||[])[0];
+const choose=i=>{if(s.id!==i)delete s.year;s.id=i};
+if(explicit>=0&&list.length===1)choose(explicit);
+if(year)s.year=year;
+const budget=q.match(/(?:s\$|sgd\s*|\$|budget (?:of )?|under )\s*(\d+)|(\d+)\s*sgd/);
+if(budget)s.budget=budget[1]||budget[2];
+const w=wines[s.id],who=w?w.n:'the wine',notes=t=>t.n+' · '+t.type+' · 750 mL\n'+t.f+'. '+t.taste;
+if(has(/winery|vineyard|ningxia|terroir|helan|winter|soil|38°|region|\bstory|where .*from|origin|one sentence|bury|buried/)&&!has(/recommend|pairing/))return say(has(/one sentence|short story|introduce|one line/)?'“This wine comes from the eastern foothills of the Helan Mountains in Ningxia, China, where growers tuck the vines under soil for the winter and lift them back onto their trellises each spring.”':'Legacy Peak’s vineyard dates back to 1997. It lies near 38° north in Ningxia, China. The eastern foothills of the Helan Mountains see plenty of sunshine, little rain and a sharp drop in temperature at night.\n\nGrowers lower the vines and cover them with soil to protect them from the cold, dry winter. When spring arrives, they uncover the vines and tie them back up.',['Tell it in one sentence','Compare the wines']);
+if(has(/don'?t drink|doesn'?t drink|do not drink|does not drink|cannot drink|can'?t drink|no alcohol|not allowed|not drinkers?|non[- ]?(?:alcoholic|drink)|alcohol[- ]?free|zero alcohol|sober|underage|halal|avoid alcohol|allerg|cannot accept|no wine|^no[.!]?$/))s.ok=false;
+else if(has(/unsure|not sure|don'?t know if/)&&!s.ok)s.ok=null;
+else if(has(/\byes\b|they drink|(?:he|she|client) drinks|can accept|wine is fine/))s.ok=true;
+if(s.ok===false)return say('All four wines contain alcohol. '+(s.gift?'I’d choose a tea gift instead and check the recipient’s gift policy.':'Offer tea or sparkling water so everyone can join the toast.'),['Tell me about the winery','Start over']);
+let pending=[];
+if(has(/price|cost|how much|buy|where .*get|order|seller|merchant|importer|distributor|stock|available|availability|quote|tax|shipping|purchase|afford/))pending.push('I don’t have live Singapore prices or stock figures for '+who+'. Ask the distributor for a quote in SGD including taxes and shipping. Include the wine, vintage, quantity and delivery postcode.'+(s.budget?' Mention your S$'+s.budget+' budget.':''));
+if(has(/deliver|arrive|in time|ship by/))pending.push('Please check stock, order cut-off times and delivery coverage with the seller before promising a date.');
+if(has(/gift box|packaging|packaged|wrapped|gift set/))pending.push('A red and a white make a possible pairing. Check with the seller about gift boxes, dimensions and accessories.');
+if(has(/certif|award|medal/))pending.push('I don’t have verified award or certification records for this vintage. Ask the supplier for the relevant documents.');
+if(has(/guarantee|everyone like|singaporeans like/))pending.push('Tastes vary. Check your guest’s preferences before choosing.');
+if(pending.length)return say(pending.join('\n\n'),w?follow:homeOpts);
+if(has(/storage|store\b|storing|keep\b|leftover|after opening|opened|shelf life|last after/))return say(has(/leftover|after opening|opened bottle|once open|last after/)&&!has(/unopened/)?'Reseal the bottle and refrigerate it. Enjoy it soon. The tasting notes don’t specify a storage time after opening.':'Keep unopened bottles away from heat and sunlight at a stable temperature and humidity. Bottles with natural corks can lie on their sides. A wine fridge is useful in Singapore.',follow);
+if(has(/decant|breath|\bairing|aerat|temperature|\bchill(?:ed|ing)?\b|cold|\bserve\b|serving|cool it|how to drink|how long should/)){
+if(!w)return say('Reds · '+serve(0)+'\n\nJinyu Chardonnay · '+serve(3)+' '+wines[3].air+'\n\nWhich bottle are you opening?',wines.map(t=>'How do I serve '+t.n+'?'));
+let other=s.year&&((s.id===1&&s.year!=='2017')||(s.id===0&&s.year!=='2018'));
+return say(who+' · '+serve(s.id)+'\n\n'+(other?'Decanting time for the '+s.year+' vintage is unconfirmed.':w.air),follow)}
+if(list.length>1||has(/compare|all four|wine list|which wines|what wines|your wines|range of wines|difference|show me the wines/))return say(wines.map(notes).join('\n\n'),wines.map(t=>'Tell me about '+t.n));
+if(year||has(/\babv\b|alcohol|vintage|bottle size|volume|millilit|grape|blend|percent|how strong/)){
+if(!w)return say('All four bottles are 750 mL. Alcohol levels vary by vintage. Which wine would you like to check?',wines.map(t=>t.n+' ABV'));
+return say(who+' · '+w.type+' · 750 mL\n'+vintage(w,s.year)+(s.id===1?'\nOne source lists 85% Cabernet Sauvignon and 15% Merlot, but records differ.':'')+'\nCheck the label on your bottle.',follow)}
+if(has(/sweet wine|dessert wine|sparkling|champagne|something sweet/))return say('All four wines here are dry and still. For a sweet or sparkling wine, I’d look beyond this selection.',['Compare the wines','Start over']);
+if(s.gift&&!s.ok&&!has(/gift box|packaging/))return say(has(/unsure|not sure/)?'If you can’t check discreetly, consider a tea gift. Does the recipient drink wine and can they accept it at work?':'Does the recipient drink wine? Please also check whether their company allows gifts of alcohol.',['Yes, wine is fine','They don’t drink','I’m not sure']);
+const changed=q.split(/instead of |rather than /)[0].split(/switch to |change to |now having |how about /).pop();
+const meat=/steak|beef|lamb|ribeye|duck|meat|bbq|barbecue|wagyu|ribs/.test(changed),fish=/fish|prawns?|shrimp|seafood|crab|oysters?|scallop|lobster|chicken|salmon|abalone/.test(changed),spicy=/chill?i|spicy|hot ?pot|sichuan|mala/.test(changed);
+const newDish=meat||fish||spicy;
+if(newDish){s.dish=meat&&fish?'mixed':spicy?'hot':fish?'light':/pepper|barbecue|bbq/.test(changed)?'grill':'meat'}
+if(has(/menu undecided|no menu|haven't decided|not decided|menu changed|changed the menu/)&&!newDish){delete s.dish;return say('What style do your guests enjoy?',styleOpts)}
+let pref=has(/no preference|any style|unknown taste|not sure of their taste/)?'any':has(/no red|don.t like red|white|crisp|light wine|refreshing/)?3:has(/silky|smooth|soft red|velvety/)?0:has(/fruit|smoky|peppery/)?2:has(/\bred\b|bold|rich|full.bodied|intense|cabernet|merlot/)?1:null;
+if(pref!==null)s.pref=pref;
+if(s.gift&&s.pref==null&&explicit<0)return say('What style does the recipient enjoy?',styleOpts.concat('No preference'));
+if(!newDish&&w&&(explicit>=0||has(/flavour|flavor|taste|aroma|tell me more|what goes with|what .*pair|food goes|describe|why this/))&&!gift)return say(notes(w)+'\n\n'+serve(s.id)+' '+w.air,follow);
+if(!s.gift&&!newDish&&pref===null&&(meal||has(/pair|food|meal|menu|dish|restaurant/)))return say('What’s the main dish? If the menu is still open, tell me what your guests like.',menu);
+if(has(/myself|just me|personal use/)&&pref===null)return say('Which style would you enjoy?',styleOpts);
+const alt=has(/alternative|another|something else|different wine/);
+if(!s.gift&&!newDish&&pref===null&&!alt&&!has(/recommend|which one|why that/))return say(has(/hello|^hi\b|choose|pick|help|wine|suggest/)?'What’s the occasion? You can also tell me what’s on the menu.':'I can help with four Legacy Peak wines, food pairings, serving tips and the vineyard. What would you like to explore?',w?follow:homeOpts.concat('Just for myself'));
+if(!s.gift&&!s.dish&&s.pref==null&&!alt)return say('Is this for dinner, a gift or a quiet glass at home?',homeOpts.concat('Just for myself'));
+let id=explicit>=0?explicit:typeof s.pref==='number'?s.pref:s.dish==='light'||s.dish==='hot'?3:s.dish==='grill'?2:1;
+if(alt&&old!=null)id=old===3?0:(old+1)%3;
+choose(id);
+let note='';
+if(s.gift)note=s.pref==='any'?'For a two-bottle gift, pair Reserve with Jinyu. Ask the seller about packaging.':'Check the company’s gift policy and confirm the packaging with the seller.';
+else if(s.dish==='mixed')note='With both meat and seafood, offer Reserve for the meat and Jinyu for the lighter dishes.';
+else if(s.dish==='hot')note='Try a sip with the sauce first. Sweet chilli can make a dry wine taste sharper. With intense heat, tea can be a better match.';
+else if(s.dish==='light'&&id!==3)note='For delicately steamed seafood, a red may overpower the dish. Jinyu would be a lighter option.';
+else if((s.dish==='meat'||s.dish==='grill')&&id===3)note='A rich meat sauce may overwhelm this white. Try Reserve if you want a bolder pairing.';
+return say('I’d choose '+notes(wines[id])+(note?'\n\n'+note:'')+'\n\n'+serve(id)+(s.budget?' I can’t confirm whether it fits your S$'+s.budget+' budget without a local quote.':''),s.gift?['Gift box options','Can it arrive by Friday?','Alcohol content']:['How long should it breathe?',s.dish==='light'?'Switch to steak':'Switch to steamed fish','A gift for a client','Price in Singapore']);
+}
+;const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const paths={history:'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l4 2',menu:'M2 6h20M2 12h20M2 18h20',send:'M21 3 3 10.6l7.2 3.2L13.5 21 21 3zm0 0L10.2 13.8',glass:'M7 2h10l1 7a6 6 0 0 1-12 0l1-7ZM6 8c4-2 8 2 12 0m-6 7v7m-4 0h8',food:'M2 2v6q0 3 4 3t4-3V2M6 2v20m14 0V2q-6 3-5 12h5',gift:'M2 8h20v4H2zM4 12v9h16v-9M12 8v13M12 8Q4 8 5 4T12 8Q20 8 19 4T12 8',temp:'M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0ZM12 9v9m6-13h3m-3 4h2',plus:'M4 12h16M12 4v16',close:'M5 5l14 14M5 19 19 5',clink:'M3 3l8 3-2 6q-2 4-6 1t0-10ZM5 14l-2 6m-2-1 5 2M21 3l-8 3 2 6q2 4 6 1t0-10Zm-2 11 2 6m2-1-5 2M2 9h8m4 0h8'};
+all('[data-icon]').forEach(el=>el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[el.dataset.icon]+'"/></svg>');
+const chat=$('#chat'),panel=$('#panel'),body=$('#body'),thread=$('#thread'),opts=$('#options'),key='legacyPeakENv1';
+function make(tag,t,cls,root){const el=document.createElement(tag);el.className=cls||'';el.textContent=t;root.append(el);return el}
+function btn(t,root,fn,cls=''){let el=make('button',t,cls,root);el.onclick=fn;return el}
+let historyList=[];try{historyList=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(historyList))historyList=[]}catch(err){}
+function save(){try{localStorage.setItem(key,JSON.stringify(historyList))}catch(err){}}
+let current=null;
+function newThread(){current={msgs:[],state:{},time:Date.now(),opts:homeOpts}}
+function draw(){
+thread.textContent='';opts.textContent='';if(!current.msgs.length)make('div','Welcome to Legacy Peak. What’s the occasion?','bubble',thread);
+for(const m of current.msgs)make('div',m.t,'bubble'+(m.me?' mine':''),thread);
+for(const o of current.opts)btn(o,opts,()=>answer(o));thread.scrollTop=thread.scrollHeight}
+function openChat(){if(panel.open)panel.close();if(!chat.open)chat.showModal();draw();if(innerWidth>850)$('#reply input').focus()}
+function answer(q,first=false){q=q.trim();if(!q)return;if(first||!current)newThread();
+const a=consult(q,current.state);current.msgs.push({me:true,t:q},{me:false,t:a.text});current.time=Date.now();current.opts=a.opts;historyList=[current,...historyList.filter(h=>h!==current)].slice(0,20);save();openChat()}
+for(const id of ['ask','reply'])$('#'+id).onsubmit=e=>{e.preventDefault();let box=e.target.querySelector('input');if(!box.value.trim())box.value=id==='ask'?box.placeholder:'';answer(box.value,id==='ask');box.value=''};
+all('[data-ask]').forEach(b=>b.onclick=()=>answer(b.dataset.ask,true));
+$('#newchat').onclick=()=>{newThread();$('#reply input').value='';openChat()};
+all('dialog').forEach(d=>{d.querySelector('.exit').onclick=()=>d.close();d.onclick=e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}});
+chat.onclose=()=>$('#reply input').value='';
+function show(t){body.textContent='';$('#ptitle').textContent=t;if(!panel.open)panel.showModal();panel.scrollTop=0}
+const para=t=>make('p',t,'',body);
+$('#history').onclick=()=>{show('Chat history');para(historyList.length?'Select a chat to continue. This browser can keep your last 20 chats if local storage is enabled.':'No chats yet. Choose a wine or tell me what’s on the menu.');
+if(!historyList.length)btn('Start a chat',body,()=>{newThread();openChat()},'action');
+for(const h of historyList){let r=btn(h.msgs[0].t.slice(0,56),body,()=>{current=h;openChat()},'record');make('small',new Date(h.time).toLocaleString('en-SG')+' · '+h.msgs.length/2+' exchanges','',r)}
+if(historyList.length)btn('Clear history',body,()=>{show('Clear English chats on this device?');para('You cannot undo this action.');btn('Clear chats',body,()=>{historyList=[];current=null;save();panel.close()},'action');btn('Cancel',body,()=>$('#history').click(),'outline')},'outline')};
+$('#sources').onclick=()=>{show('Sources & notes');para('This Digital International Business course project uses local rules and course notes for its answers. It has no connection to a language model, live inventory or ordering system. The winery does not sell through this page. Scene images are AI-generated and the bottles are illustrations.');
+para('Wine and vintage details come from the group’s Legacy Peak product sheets dated 9 and 10 December 2026. Tasting notes, pairings, serving temperatures and decanting times are suggestions. Check the bottle label and supplier information for your vintage.');
+para('Singapore examples draw on the group’s 11 December research. Consider personal preferences, drinking habits and company gift policies.');
+for(const [t,u] of [['Lookvin · Heritage product notes','https://expo.lookvin.com/proDetail-4673.html'],['A Wine Adventure · Wine at business dinners','https://www.awineadventure.com/post/how-to-navigate-business-dinners-with-wine-like-a-pro'],['Straits Wine · Serving and storing wine in Singapore','https://straitswine.com/blogs/articles/how-to-store-and-serve-wine-in-singapore'],['Imperial Treasure · Legacy Peak on the wine list','https://www.imperialtreasure.com.cn/china/resources/ck/files/SH%20Chinese%20Wine%20List%20%28Updated%2011%20Pages%29_compressed_web.pdf#page=7'],['Fujian Department of Agriculture · Protecting vines in Ningxia','https://nynct.fujian.gov.cn/ztzl/fsfsfnyp/202512/t20251231_7069744.htm'],['Ningxia Daily · Winter vineyard care','https://nx.people.com.cn/n2/2026/1111/c192482-41747568.html']]){let a=make('a',t,'',body);a.href=u;a.target='_blank';a.rel='noopener noreferrer'}};
+$('#menu').onclick=()=>$('nav').classList.toggle('open');all('header a').forEach(a=>a.onclick=()=>$('nav').classList.remove('open'));
+function mark(){let id=(all('main section').filter(s=>s.getBoundingClientRect().top<innerHeight*.38).pop()||{}).id||'home';if(innerHeight+scrollY>=document.documentElement.scrollHeight-10)id='story';all('nav a').forEach(a=>a.classList.toggle('selected',a.hash==='#'+id))}
+window.addEventListener('scroll',mark,{passive:true});mark();
+wines.forEach((w,i)=>{let el=btn('',$('.catalog'),()=>{show('Legacy Peak '+w.n);para(w.type+' · 750 mL · Helan Mountains, Ningxia');para(w.f+'. '+w.taste);para(vintage(w).replace(/\n/g,'  /  '));para(serve(i)+' '+w.air);btn('Ask about this wine',body,()=>answer('Tell me about '+w.n,true),'action');btn('Check price',body,()=>answer('How much is '+w.n+' in Singapore?',true),'outline')},'card');
+el.innerHTML=`<svg aria-hidden="true" viewBox="0 0 128 300"><defs><linearGradient id="b${i}"><stop stop-color="#100e0a"/><stop offset=".13" stop-color="${i===3?'#878338':'#333327'}"/><stop offset=".23" stop-color="${i===3?'#b49b48':'#4d4032'}"/><stop offset=".3" stop-color="${i===3?'#757333':'#27231b'}"/><stop offset=".7" stop-color="${i===3?'#535626':'#161414'}"/><stop offset=".93" stop-color="${i===3?'#655c24':'#292823'}"/><stop offset="1" stop-color="#15120f"/></linearGradient></defs><ellipse cx="64" cy="292" rx="53" ry="6" fill="#57281522"/><path d="M50 7h28l2 75c2 27 27 23 27 54v145q0 11-10 11H31q-10 0-10-11V136c0-31 25-27 27-54z" fill="url(#b${i})"/><path fill="${w.color}" d="M48 4h32v52H48z"/><path d="M48 13h32M48 52h32" stroke="#d4b273" stroke-width="2"/><path fill="${i===0?'#292523':i===1?'#582036':'#fff8ec'}" d="M21 149q43 5 86 0v95q-43 5-86 0z"/><path d="M36 186l17-14 5 5 9-11 24 20M40 189q25-5 48 0" fill="none" stroke="#c29b55" stroke-width="1.7"/><g text-anchor="middle" fill="${i<2?'#efcf87':'#6d492b'}" font-family="Georgia"><text x="64" y="207" font-size="10">LEGACY PEAK</text><text x="64" y="226" font-size="8" letter-spacing="1">${w.label}</text></g><path d="M32 140v136" stroke="#fff" stroke-width="5" opacity=".12"/></svg>`;
+make('strong',w.n,'',el);make('span',w.type,'',el);make('small',w.f,'',el);
+})
+;document.documentElement.classList.add('ready');
+})();
+
+}else{
+
 (function(){
 var dialogs=document.querySelectorAll('dialog');
 if(typeof document.createElement('dialog').showModal!=='function'){
@@ -193,4 +383,6 @@ make('strong',w.n,'',el);make('span',w.type,'',el);make('small',w.f,'',el);
 })
 ;document.documentElement.classList.add('ready');
 })();
-</script></body></html>
+
+}
+const langLink=document.querySelector('.lang');langLink.addEventListener('click',function(){let active=document.querySelector('nav a.selected');this.href=this.getAttribute('href').split('#')[0]+(active?active.hash:'')});</script></body></html>
