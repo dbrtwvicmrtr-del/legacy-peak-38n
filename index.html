@@ -478,6 +478,8 @@ if(explicit>=0&&list.length===1)choose(explicit);
 if(year)s.year=year;
 const budget=q.match(/(?:s\$|sgd\s*|\$|budget (?:of )?|under )\s*(\d+)|(\d+)\s*sgd/);
 if(budget)s.budget=budget[1]||budget[2];
+if(/^(?:what(?:'s| was| is) (?:my|our) (?:original |previous )?budget|do you remember (?:my|our) budget|remind me of (?:my|our) budget)[.?! ]*$/i.test(q))return say(s.budget?'Your budget was S$'+s.budget+'.':'What budget would you like to set in SGD?');
+
 const w=wines[s.id],who=w?w.n:'the wine',notes=t=>t.n+' · '+t.type+' · 750 mL\n'+t.f+'. '+t.taste;
 if(/one sentence|one line|short story/i.test(q))return say("Legacy Peak comes from Ningxia’s Helan foothills, where the Liu family planted vines in 1997 and still protects them under soil each winter.");if(!/old.*vine|vine.*old|历史|history|estate|winery|soil|terroir|stories|story|vineyard|awards?|price|1246|elevation|medals?|vines/i.test(q)&&has(/winery|vineyard|ningxia|terroir|helan|winter|soil|38°|region|\bstory|where .*from|origin|one sentence|bury|buried/)&&!has(/recommend|pairing/))return say(has(/one sentence|short story|introduce|one line/)?'“This wine comes from the eastern foothills of the Helan Mountains in Ningxia, China, where growers tuck the vines under soil for the winter and lift them back onto their trellises each spring.”':'Legacy Peak’s vineyard dates back to 1997. It lies near 38° north in Ningxia, China. The eastern foothills of the Helan Mountains see plenty of sunshine, little rain and a sharp drop in temperature at night.\n\nGrowers lower the vines and cover them with soil to protect them from the cold, dry winter. When spring arrives, they uncover the vines and tie them back up.',['Tell it in one sentence','Compare the wines']);
 if(has(/don'?t drink|doesn'?t drink|do not drink|does not drink|cannot drink|can'?t drink|no alcohol|not allowed|not drinkers?|non[- ]?(?:alcoholic|drink)|alcohol[- ]?free|zero alcohol|sober|underage|halal|avoid alcohol|allerg|cannot accept|no wine|^no[.!]?$/))s.ok=false;
@@ -644,7 +646,14 @@ let kind=test(/送[给礼人客]|赠[礼送]|送.*(客户|朋友|领导|老板|�
 if(test(/不送|不再送|不想送|改成自饮/))kind=test(/聚餐|宴请/)?'聚餐':'自饮';
 if(kind&&kind!==s.kind){if(kind==='送礼'||s.kind==='送礼'){delete s.food;delete s.pref;delete s.ok;delete s.id;delete s.year;delete s.target} s.kind=kind}
 if(test(/客户|老板|伙伴|领导|长辈|父母|同事|朋友/))s.target=q.match(/客户|老板|伙伴|领导|长辈|父母|同事|朋友/)[0];
-let date=(q.match(/(?:下|本|这)?(?:周|星期)[一二三四五六天日末]|今晚|明天|明晚|后天|今天|\d+月\d+[日号]/)||[])[0];if(date)s.date=date;
+const dates=Array.from(q.matchAll(/(?:下|本|这)?(?:周|星期)[一二三四五六天日末]|今晚|明天|明晚|后天|今天|\d+月\d+[日号]/g));
+let date;
+if(/送达|到货|送到|收到|能到|配送|几天到/.test(q)){
+ const candidates=dates.filter(d=>!/^.{0,3}?(?:下单|订购|购买|付款|发货)/.test(q.slice(d.index+d[0].length,d.index+d[0].length+6)));
+ const target=candidates.find(d=>/^(?:之?前|之?内|能否|能不能|可以|能|就|一定|保证|会|才|最晚|准时|前|[，, ]){0,5}(?:送达|送到|到货|收到|到)/.test(q.slice(d.index+d[0].length)))||candidates.at(-1);
+ if(target) date=target[0]+(q.slice(target.index+target[0].length).match(/^之?前/)||[''])[0];
+}else date=dates[0]?.[0];
+if(date)s.date=date;
 const budget=q.match(/(?:预算|S\$|SGD)\s*(\d+)|(\d+)\s*(?:新币|新元|SGD)/i);if(budget)s.budget=budget[1]||budget[2];
 if(explicit>=0&&explicit!==s.id){s.id=explicit;delete s.year}if(yr)s.year=yr;
 const gift=s.kind==='送礼',who=gift?'收礼人':'用餐者';
